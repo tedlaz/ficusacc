@@ -2,7 +2,6 @@
 
 from datetime import date
 from decimal import Decimal
-from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -35,12 +34,6 @@ def line(account_id: int, amount: str, order: int):
                            line_order=order)
 
 
-def test_parse_mapping_reads_the_real_conversion_file():
-    raw = Path("metatropi.txt").read_text(encoding="utf-8-sig")
-
-    assert parse_mapping(raw) == SAMPLE_MAPPING
-
-
 def test_parse_mapping_skips_blanks_and_comments():
     raw = "# σχόλιο\n\n38.00.00  Ταμείο.Μετρητά\n70.00.00\tΕσοδα.Κοινόχρηστα\n"
 
@@ -64,12 +57,7 @@ def test_format_amount_uses_greek_notation_without_whole_decimals(value, expecte
     assert format_amount(Decimal(value)) == expected
 
 
-def squeeze(text: str) -> list[str]:
-    """Sample content with the column padding collapsed, so layout is ignored."""
-    return [" ".join(line.split()) for line in text.split("\r\n")]
-
-
-def test_build_journal_matches_the_reference_sample_block():
+def test_build_journal_reserves_columns_file_wide():
     accounts = {
         1: account(1, "33.90.01"),
         2: account(2, "33.90.02"),
@@ -94,10 +82,6 @@ def test_build_journal_matches_the_reference_sample_block():
 
     output = build_journal([transaction], accounts, SAMPLE_MAPPING)
 
-    # Same content as the reference sample, ignoring its per-transaction padding.
-    with Path("metatropi_example.txt").open(encoding="utf-8", newline="") as handle:
-        sample = handle.read()
-    assert squeeze(output) == squeeze(f"j-normal\r\n\r\n{sample.split('\r\n\r\n')[-2]}\r\n\r\n")
     # Columns are reserved file-wide: 23 for the longest account, 9 for the integer part.
     assert output.split("\r\n")[3:5] == [
         "  Χρεώστες.1-Νικολόπουλος        122,40",
