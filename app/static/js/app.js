@@ -417,6 +417,13 @@ document.addEventListener('drop', (event) => {
   }
 })
 
+/* ---------- theme picker (applied before paint by the inline script in base.html) ---------- */
+document.addEventListener('change', (event) => {
+  if (!event.target.matches('[data-theme-select]')) return
+  document.documentElement.dataset.theme = event.target.value
+  try { localStorage.setItem('theme', event.target.value) } catch (_error) { /* storage unavailable */ }
+})
+
 /* ---------- htmx lifecycle ---------- */
 document.addEventListener('htmx:beforeRequest', () => startNavProgress())
 document.addEventListener('htmx:afterSettle', () => finishNavProgress())
@@ -495,6 +502,7 @@ function syncShell() {
 /* ---------- progressive enhancement of swapped content ---------- */
 function enhance(root) {
   if (!root?.querySelectorAll) return
+  root.querySelectorAll('[data-theme-select]').forEach((select) => { select.value = document.documentElement.dataset.theme })
   root.querySelectorAll('[data-countup]:not([data-enhanced])').forEach((element) => {
     element.dataset.enhanced = 'true'
     countUp(element)

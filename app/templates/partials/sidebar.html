@@ -36,6 +36,14 @@
     </div>
     <div class="footer-actions">
       <a href="{{ url_for('web.change_password') }}" class="icon-action sidebar-icon" data-tooltip="Αλλαγή κωδικού" aria-label="Αλλαγή κωδικού">{{ icon('lock') }}</a>
+      <select class="theme-select" data-theme-select aria-label="Θέμα εμφάνισης" title="Θέμα εμφάνισης">
+        <option value="light">Φωτεινό</option>
+        <option value="paper">Χαρτί</option>
+        <option value="sky">Ουρανός</option>
+        <option value="dark">Σκούρο</option>
+        <option value="midnight">Μεσάνυχτα</option>
+        <option value="contrast">Αντίθεση</option>
+      </select>
       <form action="{{ url_for('web.logout') }}" method="post">
         <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
         <button type="submit" class="icon-action sidebar-icon" data-tooltip="Έξοδος" aria-label="Έξοδος">{{ icon('logout') }}</button>

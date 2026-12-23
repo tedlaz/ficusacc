@@ -5,7 +5,7 @@
   const PALETTE = ['#19b3a0', '#6273c7', '#f59e0b', '#8b5cf6', '#f0705f', '#3b82f6', '#ec4899', '#0f8a7a']
   const OTHER_KEY = '__other__'
   const OTHER_COLOR = '#9aa39c'
-  const SURFACE = '#fffdf8'
+  const SURFACE = 'var(--panel)'
   const SEQUENTIAL = ['#fbf0dc', '#a85c0e']
   const DIVERGING = ['#c94b3b', '#e6e3dc', '#2563b8']
   const WIDTH = 960

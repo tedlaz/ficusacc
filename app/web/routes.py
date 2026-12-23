@@ -363,7 +363,7 @@ STREAM_SOURCE_X, STREAM_BAND_X, STREAM_TARGET_X = 200, 474, 748
 STREAM_SOURCE_COLORS = ("#19b3a0", "#0f8a7a", "#3b82f6", "#6273c7", "#2563b8", "#14a3c7")
 STREAM_TARGET_COLORS = ("#f59e0b", "#f0705f", "#8b5cf6", "#ec4899", "#a85c0e", "#c94b3b", "#6d3fc4", "#b3347a")
 STREAM_KIND_COLORS = {"other": "#9aa39c", "surplus": "#2a7a5f", "deficit": "#c94b3b"}
-STREAM_BAND_COLOR = "#17211d"
+STREAM_BAND_COLOR = "var(--ink)"
 
 
 def _ribbon(x1: float, y1a: float, y1b: float, x2: float, y2a: float, y2b: float) -> str:
